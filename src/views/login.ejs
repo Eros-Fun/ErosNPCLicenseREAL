@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="tr"><head><%- include('partials/head') %></head>
+<body class="login-body">
+  <form class="login-card" method="post" action="/login">
+    <h1>🛡️ ErosRealisticNPC</h1>
+    <p class="sub">Lisans Paneli - Giris</p>
+    <% if (error) { %><div class="alert">&#9888; <%= error %></div><% } %>
+    <label>Kullanici adi</label>
+    <input type="text" name="username" autofocus required>
+    <label>Sifre</label>
+    <input type="password" name="password" required>
+    <button type="submit">Giris yap</button>
+  </form>
+</body></html>

@@ -1,0 +1,42 @@
+/* Created by Eros */
+:root{--bg:#0f1115;--card:#171a21;--line:#262b36;--txt:#e7e9ee;--mut:#9aa3b2;--acc:#5b8def;--good:#2ecc71;--bad:#e74c3c;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:system-ui,Segoe UI,Roboto,sans-serif}
+a{color:var(--acc);text-decoration:none}
+.wrap{max-width:1100px;margin:0 auto;padding:24px}
+h1{margin-top:0}
+.topbar{display:flex;align-items:center;gap:20px;padding:14px 24px;background:var(--card);border-bottom:1px solid var(--line)}
+.brand{font-weight:700}
+.brand span{color:var(--mut);font-weight:400;font-size:.85em}
+.topbar nav{display:flex;gap:16px;flex:1}
+.logout button{background:none;border:1px solid var(--line);color:var(--txt);padding:6px 12px;border-radius:6px;cursor:pointer}
+.cards{display:flex;gap:14px;flex-wrap:wrap;margin:18px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 22px;min-width:120px}
+.card .num{font-size:1.8em;font-weight:700}
+.card .lbl{color:var(--mut);font-size:.85em}
+.card.good .num{color:var(--good)}
+.card.bad .num{color:var(--bad)}
+table{width:100%;border-collapse:collapse;margin:14px 0;background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;font-size:.92em}
+th{color:var(--mut);font-weight:600}
+code,.mono{font-family:ui-monospace,Consolas,monospace}
+.small{font-size:.82em;color:var(--mut)}
+.badge{padding:2px 8px;border-radius:12px;font-size:.78em}
+.badge.active{background:#1f3d2b;color:var(--good)}
+.badge.revoked{background:#3d1f1f;color:var(--bad)}
+.inline-form{display:flex;gap:8px;margin:10px 0;flex-wrap:wrap}
+input,select,button{background:#11141a;border:1px solid var(--line);color:var(--txt);padding:7px 10px;border-radius:6px}
+button{cursor:pointer;background:var(--acc);border-color:var(--acc);color:#fff}
+button.small{padding:4px 9px;font-size:.85em}
+button.danger{background:var(--bad);border-color:var(--bad)}
+.note-form{display:flex;gap:6px}
+.pager{display:flex;gap:6px;margin-top:10px}
+.pager a{padding:4px 10px;border:1px solid var(--line);border-radius:6px}
+.pager a.cur{background:var(--acc);color:#fff;border-color:var(--acc)}
+.alert{background:#3d1f1f;color:#ff8080;padding:10px 14px;border-radius:8px;margin-bottom:14px}
+.alert.good{background:#1f3d2b;color:#8fe3ac}
+.login-body{display:flex;align-items:center;justify-content:center;height:100vh}
+.login-card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:32px;width:320px;display:flex;flex-direction:column;gap:8px}
+.login-card h1{margin:0;font-size:1.3em}
+.login-card .sub{color:var(--mut);margin:0 0 10px}
+.settings-form{display:flex;flex-direction:column;gap:8px;max-width:480px;margin-bottom:18px}

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="tr"><head><%- include('partials/head') %></head>
+<body>
+<%- include('partials/nav') %>
+<div class="wrap">
+  <h1>Aktivasyon kodlari</h1>
+
+  <form class="inline-form" method="post" action="/codes/generate">
+    <input type="number" name="count" min="1" max="500" value="10" required>
+    <input type="text" name="note" placeholder="not (opsiyonel)">
+    <button type="submit">Kod uret</button>
+  </form>
+
+  <form class="inline-form" method="get" action="/codes">
+    <input type="text" name="q" value="<%= q %>" placeholder="kod veya not ara...">
+    <select name="status">
+      <option value="all" <%= status==='all'?'selected':'' %>>Hepsi</option>
+      <option value="unused" <%= status==='unused'?'selected':'' %>>Kullanilmamis</option>
+      <option value="used" <%= status==='used'?'selected':'' %>>Kullanilmis</option>
+    </select>
+    <button type="submit">Filtrele</button>
+  </form>
+
+  <table>
+    <tr><th>Kod</th><th>Not</th><th>Olusturuldu</th><th>Kullanildi</th><th></th></tr>
+    <% rows.forEach(c => { %>
+    <tr>
+      <td><code><%= c.code %></code></td>
+      <td><%= c.note || '-' %></td>
+      <td><%= new Date(c.created_at).toLocaleString('tr-TR') %></td>
+      <td><%= c.used_at ? new Date(c.used_at).toLocaleString('tr-TR') : '<span class="badge active">bos</span>' %></td>
+      <td>
+        <% if (!c.used_at) { %>
+        <form method="post" action="/codes/<%= c.id %>/delete" onsubmit="return confirm('Bu kodu sil?')"><button class="small danger">Sil</button></form>
+        <% } %>
+      </td>
+    </tr>
+    <% }) %>
+    <% if (rows.length === 0) { %><tr><td colspan="5">Sonuc yok.</td></tr><% } %>
+  </table>
+
+  <div class="pager">
+    <% for (let p = 1; p <= pages; p++) { %>
+      <a class="<%= p===page?'cur':'' %>" href="/codes?q=<%= encodeURIComponent(q) %>&status=<%= status %>&page=<%= p %>"><%= p %></a>
+    <% } %>
+  </div>
+</div>
+</body></html>

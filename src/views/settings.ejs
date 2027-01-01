@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="tr"><head><%- include('partials/head') %></head>
+<body>
+<%- include('partials/nav') %>
+<div class="wrap">
+  <h1>Ayarlar</h1>
+  <% if (saved) { %><div class="alert good">Kaydedildi.</div><% } %>
+
+  <form method="post" action="/settings" class="settings-form">
+    <label>Discord webhook URL (opsiyonel)</label>
+    <input type="text" name="webhook" value="<%= webhook %>" placeholder="https://discord.com/api/webhooks/...">
+    <button type="submit">Kaydet</button>
+  </form>
+  <form method="post" action="/settings/test-webhook" class="settings-form">
+    <button type="submit">Test bildirimi gonder</button>
+  </form>
+
+  <h2>Bilgi</h2>
+  <p>Kod on eki: <code><%= codePrefix %></code> (.env icindeki CODE_PREFIX ile degistirilir)</p>
+  <p class="small">HMAC_SECRET ve diger gizli degerler bu sayfadan degil, sunucunun <code>.env</code> dosyasindan yonetilir.</p>
+</div>
+</body></html>

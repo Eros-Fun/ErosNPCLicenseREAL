@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="tr"><head><%- include('partials/head') %></head>
+<body>
+<%- include('partials/nav') %>
+<div class="wrap">
+  <h1>Ozet</h1>
+  <div class="cards">
+    <div class="card"><div class="num"><%= stats.totalCodes %></div><div class="lbl">Toplam kod</div></div>
+    <div class="card"><div class="num"><%= stats.unusedCodes %></div><div class="lbl">Kullanilmamis</div></div>
+    <div class="card"><div class="num"><%= stats.usedCodes %></div><div class="lbl">Kullanilmis</div></div>
+    <div class="card good"><div class="num"><%= stats.activeServers %></div><div class="lbl">Aktif sunucu</div></div>
+    <div class="card bad"><div class="num"><%= stats.revokedServers %></div><div class="lbl">Iptal edilmis</div></div>
+  </div>
+
+  <h2>Son aktivasyonlar</h2>
+  <table>
+    <tr><th>Kod</th><th>Oyuncu</th><th>IP</th><th>Sunucu</th><th>Plugin</th><th>Tarih</th><th>Durum</th></tr>
+    <% recentActivations.forEach(s => { %>
+    <tr>
+      <td><code><%= s.code %></code></td>
+      <td><%= s.player_name || '-' %></td>
+      <td><%= s.last_ip || '-' %></td>
+      <td><%= s.server_version || '-' %></td>
+      <td><%= s.plugin_version || '-' %></td>
+      <td><%= new Date(s.activated_at).toLocaleString('tr-TR') %></td>
+      <td><span class="badge <%= s.status %>"><%= s.status %></span></td>
+    </tr>
+    <% }) %>
+    <% if (recentActivations.length === 0) { %><tr><td colspan="7">Henuz aktivasyon yok.</td></tr><% } %>
+  </table>
+
+  <h2>Son islemler (audit log)</h2>
+  <table>
+    <tr><th>Zaman</th><th>Islem</th><th>Detay</th></tr>
+    <% recentLog.forEach(l => { %>
+    <tr><td><%= new Date(l.at).toLocaleString('tr-TR') %></td><td><%= l.action %></td><td class="mono small"><%= l.detail %></td></tr>
+    <% }) %>
+  </table>
+</div>
+</body></html>

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="tr"><head><%- include('partials/head') %></head>
+<body>
+<%- include('partials/nav') %>
+<div class="wrap">
+  <h1>Sunucular</h1>
+
+  <form class="inline-form" method="get" action="/servers">
+    <input type="text" name="q" value="<%= q %>" placeholder="fingerprint, kod, oyuncu, IP, not ara...">
+    <select name="status">
+      <option value="all" <%= status==='all'?'selected':'' %>>Hepsi</option>
+      <option value="active" <%= status==='active'?'selected':'' %>>Aktif</option>
+      <option value="revoked" <%= status==='revoked'?'selected':'' %>>Iptal</option>
+    </select>
+    <button type="submit">Filtrele</button>
+  </form>
+
+  <table>
+    <tr><th>Fingerprint</th><th>Kod</th><th>Oyuncu</th><th>IP</th><th>Plugin</th><th>Aktivasyon</th><th>Son kontrol</th><th>Durum</th><th>Not</th><th></th></tr>
+    <% rows.forEach(s => { %>
+    <tr>
+      <td class="mono small"><%= s.fingerprint.slice(0, 16) %>...</td>
+      <td><code><%= s.code %></code></td>
+      <td><%= s.player_name || '-' %></td>
+      <td><%= s.last_ip || '-' %></td>
+      <td><%= s.plugin_version || '-' %></td>
+      <td><%= new Date(s.activated_at).toLocaleString('tr-TR') %></td>
+      <td><%= s.last_check_at ? new Date(s.last_check_at).toLocaleString('tr-TR') : '-' %></td>
+      <td><span class="badge <%= s.status %>"><%= s.status %></span></td>
+      <td>
+        <form method="post" action="/servers/<%= s.id %>/note" class="note-form">
+          <input type="text" name="note" value="<%= s.note || '' %>" placeholder="not...">
+          <button class="small">Kaydet</button>
+        </form>
+      </td>
+      <td>
+        <% if (s.status === 'active') { %>
+          <form method="post" action="/servers/<%= s.id %>/revoke" onsubmit="return confirm('Bu sunucuyu iptal et?')"><button class="small danger">Iptal et</button></form>
+        <% } else { %>
+          <form method="post" action="/servers/<%= s.id %>/reactivate"><button class="small">Yeniden aktif et</button></form>
+        <% } %>
+      </td>
+    </tr>
+    <% }) %>
+    <% if (rows.length === 0) { %><tr><td colspan="10">Sonuc yok.</td></tr><% } %>
+  </table>
+
+  <div class="pager">
+    <% for (let p = 1; p <= pages; p++) { %>
+      <a class="<%= p===page?'cur':'' %>" href="/servers?q=<%= encodeURIComponent(q) %>&status=<%= status %>&page=<%= p %>"><%= p %></a>
+    <% } %>
+  </div>
+</div>
+</body></html>
